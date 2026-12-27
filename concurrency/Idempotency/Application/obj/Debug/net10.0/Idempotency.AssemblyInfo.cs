@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Idempotency")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ceb7e2eabda6627d25abb80e209cbe706664893d")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ebbfa80241f697e823232a11b9b96f518b8e4fb7")]
 [assembly: System.Reflection.AssemblyProductAttribute("Idempotency")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Idempotency")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

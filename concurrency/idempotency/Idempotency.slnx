@@ -1,4 +1,0 @@
-<Solution>
-  <Project Path="Idempotency.Test/Idempotency.Test.csproj" />
-  <Project Path="Idempotency/Idempotency.csproj" />
-</Solution>

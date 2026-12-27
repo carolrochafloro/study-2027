@@ -1,5 +1,5 @@
 <Solution>
   <Project Path="Idempotency.Test/Idempotency.Test.csproj" />
-  <Project Path="Idempotency/Idempotency.csproj" />
-  <Project Path="Application/Application.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Application/Idempotency.csproj" />
 </Solution>
