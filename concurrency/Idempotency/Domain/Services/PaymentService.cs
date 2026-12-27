@@ -14,8 +14,15 @@ public class PaymentService
         }
 
         await Task.Delay(delay);
-
-        _payments.Add(paymentId, amount);
+        try
+        {
+            _payments.Add(paymentId, amount);
+        }
+        catch (ArgumentException)
+        {
+            Console.WriteLine($"Payment already processed: {paymentId}");
+            return false;
+        }
 
         Console.WriteLine($"Payment processed: {paymentId}, Amount: {amount}. Awaited: {delay} ms");
         return true;
