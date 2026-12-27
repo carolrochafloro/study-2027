@@ -1,3 +1,4 @@
+using System.Security.Cryptography.X509Certificates;
 using Domain;
 
 namespace Idempotency.Test;
@@ -18,18 +19,21 @@ public class PaymentServiceTest
       }
 
       [Fact(DisplayName = "Multiple payments with same ID return false for subsequent payments")]
-      public async Task MultiplePayments_SameId_ReturnsFalse()
+      public async Task ConcurrentDuplicatePayments_OnlyOneSucceeds()
       {
+        var service = new PaymentService();
+        const int callCount = 100;
         Guid paymentId = Guid.NewGuid();
         int delay = 100;
         decimal amount = 100.00m;
 
-        bool[] results = await Task.WhenAll(
-            service.ProcessAsync(paymentId, amount, delay),
-            service.ProcessAsync(paymentId, amount, delay)
-        );
+        Task<bool>[] calls = Enumerable.Range(0, callCount)
+        .Select(_ => service.ProcessAsync(paymentId, amount, delay))
+        .ToArray();
 
-        Assert.True(results[0]);
-        Assert.False(results[1]);
+        bool[] results = await Task.WhenAll(calls);
+
+        Assert.Equal(callCount, results.Length);
+        Assert.Equal(1, results.Count(static succeeded => succeeded));
       }
 }
