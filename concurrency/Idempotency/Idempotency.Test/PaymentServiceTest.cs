@@ -20,14 +20,16 @@ public class PaymentServiceTest
       [Fact(DisplayName = "Multiple payments with same ID return false for subsequent payments")]
       public async Task MultiplePayments_SameId_ReturnsFalse()
       {
-          Guid paymentId = Guid.NewGuid();
-          int delay = 100;
-          decimal amount = 100.00m;
+        Guid paymentId = Guid.NewGuid();
+        int delay = 100;
+        decimal amount = 100.00m;
 
-          var result1 = await service.ProcessAsync(paymentId, amount, delay);
-          var result2 = await service.ProcessAsync(paymentId, amount, delay);
+        bool[] results = await Task.WhenAll(
+            service.ProcessAsync(paymentId, amount, delay),
+            service.ProcessAsync(paymentId, amount, delay)
+        );
 
-          Assert.True(result1);
-          Assert.False(result2);
+        Assert.True(results[0]);
+        Assert.False(results[1]);
       }
 }
