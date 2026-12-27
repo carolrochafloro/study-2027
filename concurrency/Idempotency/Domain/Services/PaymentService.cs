@@ -4,7 +4,7 @@ namespace Domain;
 
 public class PaymentService
 {
-    private readonly List<Guid> _payments = new();
+    private readonly Dictionary<Guid, decimal> _payments = new();
     private static SemaphoreSlim _semaphore = new(1, 1);
 
 
@@ -22,7 +22,7 @@ public class PaymentService
             Console.WriteLine($"Thread {Environment.CurrentManagedThreadId} [{stopwatch.ElapsedMilliseconds} ms] - Acquired semaphore");
 
             Console.WriteLine($"Thread {Environment.CurrentManagedThreadId} [{stopwatch.ElapsedMilliseconds} ms] - Processing payment: {paymentId}, Amount: {amount}");
-            if (_payments.Contains(paymentId))
+            if (_payments.ContainsKey(paymentId))
             {
                 Console.WriteLine($"Thread {Environment.CurrentManagedThreadId} [{stopwatch.ElapsedMilliseconds} ms] - Payment already processed: {paymentId}");
                 stopwatch.Stop();
@@ -31,7 +31,7 @@ public class PaymentService
 
             await Task.Delay(delay);
 
-            _payments.Add(paymentId);
+            _payments.Add(paymentId, amount);
 
             Console.WriteLine($"Thread {Environment.CurrentManagedThreadId} [{stopwatch.ElapsedMilliseconds} ms] - Payment processed: {paymentId}, Amount: {amount}. Awaited: {delay} ms.");
             stopwatch.Stop();
